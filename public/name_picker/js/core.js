@@ -6,7 +6,8 @@
 
   const STORAGE_KEYS = {
     names: 'picker.names',
-    picked: 'picker.picked'
+    picked: 'picker.picked',
+    batchSize: 'picker.batchSize'
   };
 
   const NAME_HEADERS = [
@@ -127,6 +128,7 @@
     const caf = opts.caf || window.cancelAnimationFrame.bind(window);
     const randomIndex = opts.randomIndex || cryptoRandomIndex;
 
+    const getPickCount = opts.getPickCount || (() => 1);
     const listeners = new Set();
 
     const state = {
@@ -135,6 +137,7 @@
       latest: null,
       rolling: false,
       phase: 'idle',
+      pickCount: 1,
       pool: [],
       raf: null
     };
@@ -142,7 +145,14 @@
     // 恢复时剔除名单里已不存在的历史记录
     const nameSet = new Set(state.names);
     state.picked = (Array.isArray(state.picked) ? state.picked : []).filter(name => nameSet.has(name));
-    state.latest = state.picked.length ? state.picked[state.picked.length - 1] : null;
+    // 历史按点名顺序追加，旧版记录默认仅高亮最后一人。
+    const savedSize = storage.getJSON(STORAGE_KEYS.batchSize, 1);
+    state.batchSize = Math.min(state.picked.length, Number.isInteger(savedSize) && savedSize > 0 ? savedSize : 1);
+    function getLatestResult() {
+      if (state.batchSize > 1) return state.picked.slice(-state.batchSize);
+      return state.picked[state.picked.length - 1] || null;
+    }
+    state.latest = getLatestResult();
 
     function emit(event) {
       listeners.forEach(listener => {
@@ -159,6 +169,7 @@
         names: state.names.slice(),
         picked: state.picked.slice(),
         latest: state.latest,
+        batchStart: state.picked.length - state.batchSize,
         rolling: state.rolling,
         phase: state.phase,
         counts: {
@@ -181,6 +192,7 @@
     function save() {
       storage.setJSON(STORAGE_KEYS.names, state.names);
       storage.setJSON(STORAGE_KEYS.picked, state.picked);
+      storage.setJSON(STORAGE_KEYS.batchSize, state.batchSize);
     }
 
     function cancelLoop() {
@@ -203,6 +215,12 @@
         return;
       }
 
+      const count = getPickCount();
+      if (!Number.isInteger(count) || count < 1 || count > pool.length) {
+        notify(`还剩 ${pool.length} 人，请输入 1 到 ${pool.length} 之间的整数`, 'error');
+        return;
+      }
+      state.pickCount = count;
       state.pool = pool;
       state.rolling = true;
       state.phase = 'rolling';
@@ -234,14 +252,23 @@
       state.raf = null;
       state.rolling = false;
 
-      const name = pool[randomIndex(pool.length)];
+      // 抽中后用末项填补空位，保证同一批内不会重复。
+      const names = [];
+      while (names.length < state.pickCount) {
+        const index = randomIndex(pool.length);
+        names.push(pool[index]);
+        pool[index] = pool[pool.length - 1];
+        pool.pop();
+      }
       state.pool = [];
       state.phase = 'settled';
-      state.picked.push(name);
-      state.latest = name;
+      state.picked.push(...names);
+      state.batchSize = names.length;
+      state.latest = getLatestResult();
       save();
 
-      emitState('stop', { appendedName: name });
+      // 单人沿用增量更新，多人由各皮肤根据完整记录渲染。
+      emitState('stop', names.length === 1 ? { appendedName: names[0] } : { batch: names });
       emit({ type: 'celebrate' });
     }
 
@@ -252,6 +279,7 @@
         return;
       }
       cancelLoop();
+      state.latest = getLatestResult();
       state.phase = 'idle';
       emitState('cancel');
     }
@@ -271,6 +299,7 @@
         return;
       }
       state.picked = [];
+      state.batchSize = 0;
       state.latest = null;
       state.phase = 'idle';
       save();
@@ -286,6 +315,7 @@
       cancelLoop();
       state.names = clean;
       state.picked = [];
+      state.batchSize = 0;
       state.latest = null;
       state.phase = 'idle';
       save();

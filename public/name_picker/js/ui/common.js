@@ -23,9 +23,25 @@
     return toast;
   }
 
+  function showResult(node, result) {
+    if (!Array.isArray(result)) {
+      node.textContent = result;
+      return;
+    }
+    const list = document.createElement('div');
+    list.className = 'pick-batch';
+    for (const name of result) {
+      const item = document.createElement('span');
+      item.textContent = name;
+      list.appendChild(item);
+    }
+    node.style.fontSize = '';
+    node.replaceChildren(list);
+  }
+
   /* 长姓名自动缩小字号，仍放不下时换行（经典皮肤沿用原参数） */
   function fitText(node, options) {
-    if (!node) return;
+    if (!node || node.querySelector('.pick-batch')) return;
     const opts = options || {};
     const minSize = opts.min || 30;
     const maxFirst = opts.max || 64;
@@ -58,6 +74,7 @@
 
   NamePicker.ui = Object.assign(NamePicker.ui || {}, {
     createToast,
+    showResult,
     fitText,
     scrollIntoView
   });

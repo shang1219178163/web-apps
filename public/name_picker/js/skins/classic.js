@@ -120,16 +120,16 @@
     function renderHistory(state, animate) {
       els.historyList.innerHTML = '';
       state.picked.forEach((name, index) => {
-        const chip = createChip(name, name === state.latest && index === state.picked.length - 1);
+        const chip = createChip(name, index >= state.batchStart);
         if (!animate) chip.style.animation = 'none';
         els.historyList.appendChild(chip);
       });
       els.historyEmpty.style.display = state.picked.length ? 'none' : 'block';
     }
 
-    function appendHistory(name) {
+    function appendHistory(names) {
       els.historyList.querySelectorAll('.chip.latest').forEach(chip => chip.classList.remove('latest'));
-      els.historyList.appendChild(createChip(name, true));
+      names.forEach(name => els.historyList.appendChild(createChip(name, true)));
       els.historyEmpty.style.display = 'none';
     }
 
@@ -141,7 +141,7 @@
     }
 
     function showName(name) {
-      els.nameDisplay.textContent = name;
+      NamePicker.ui.showResult(els.nameDisplay, name);
       els.nameDisplay.classList.remove('is-placeholder');
     }
 
@@ -180,10 +180,9 @@
         showPlaceholder('准备开始');
       }
 
-      if (reason === 'start') {
-        els.historyList.querySelectorAll('.chip.latest').forEach(chip => chip.classList.remove('latest'));
-      } else if (reason === 'stop' && change && change.appendedName) {
-        appendHistory(change.appendedName);
+      if (reason === 'start') return;
+      if (reason === 'stop') {
+        appendHistory(change.batch || [change.appendedName]);
         requestAnimationFrame(scrollLatestIntoView);
       } else {
         const animate = !['init', 'import', 'reset', 'cancel', 'skin'].includes(reason);

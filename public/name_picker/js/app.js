@@ -9,7 +9,8 @@
   const cssLinks = Array.from(document.querySelectorAll('link[data-skin-css]'));
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  const core = NamePicker.createCore({ storage });
+  const countInput = document.getElementById('pick-count');
+  const core = NamePicker.createCore({ storage, getPickCount: () => countInput.valueAsNumber });
 
   const hiddenInput = document.createElement('input');
   hiddenInput.type = 'file';
@@ -104,6 +105,7 @@
     try {
       const skin = meta.create(ctx);
       skin.mount(root, ctx);
+      root.querySelector('[data-np-role="toggle"]').before(countInput.parentElement);
       skin.render(core.getSnapshot(), { reason: opts.initial ? 'init' : 'skin' });
       activeSkin = skin;
       activeId = id;
@@ -126,6 +128,7 @@
     const skin = activeSkin;
     if (!skin) return;
     if (event.type === 'state') {
+      countInput.disabled = event.state.rolling;
       skin.render(event.state, event.change);
     } else if (event.type === 'tick') {
       if (skin.tick) skin.tick(event.name);
