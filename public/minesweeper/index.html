@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>扫雷 · 小应用集</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="one_dark.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="game.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header><a href="../">‹ 应用集</a><button id="theme"></button></header>
+      <section>
+        <h1>扫雷</h1>
+        <nav aria-label="难度"></nav>
+        <div class="stats">
+          <span>剩余雷数 <b id="remaining"></b></span><time>00:00</time
+          ><span>最佳 <b id="best"></b></span>
+        </div>
+        <div id="field" role="group" aria-label="正方形雷区"></div>
+        <p role="status"></p>
+        <footer>
+          <button id="mode" aria-pressed="false">⚑ 插旗模式</button>
+          <button id="restart">↻ 新一局</button>
+        </footer>
+      </section>
+      <details>
+        <summary>玩法说明</summary>
+        <p>
+          点开所有安全格即可获胜。首次点击及相邻格始终安全。数字表示周围八格（含对角）中的地雷数。
+        </p>
+        <p>
+          右键点击或开启插旗模式后点击可插旗，再点可撤销。旗数与数字相符时，在翻开模式下点击数字可展开周围格子，插错旗会触雷。
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

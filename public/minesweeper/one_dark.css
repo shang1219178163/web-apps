@@ -1,0 +1,17 @@
+.onedark {
+  color-scheme: dark;
+  --ink: #abb2bf;
+  --accent: #61afef;
+  --active: #21252b;
+  --panel: #282c34;
+  --edge: #414754;
+  --green: #98c379;
+  --red: #e06c75;
+  --purple: #c678dd;
+  --gold: #e5c07b;
+  background: var(--active);
+  color: var(--ink);
+}
+.onedark h1 {
+  color: #e6eaf0;
+}

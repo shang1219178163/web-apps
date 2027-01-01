@@ -7,6 +7,10 @@
 | 首页 | `/web-apps/` |
 | 1024 · 合而为一 | `/web-apps/game2048/` |
 | 随机点名器 | `/web-apps/name_picker/` |
+| 扫雷 | `/web-apps/minesweeper/` |
+| 风格画廊 | `/web-apps/style-templates/` |
+
+风格画廊收录 84 个演示页面，配套的构建说明、清单和原始数据保存在 `sources/style-templates/`，不随站点发布。
 
 ## 本地预览
 

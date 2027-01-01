@@ -1,90 +1,530 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>小应用集</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:," />
   <style>
-    * { box-sizing: border-box }
+    * {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
-      background: #faf9f6;
-      color: #222038;
-      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font:
+        16px "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+      color: #191a21;
     }
-    main { width: min(90%, 980px); margin: clamp(36px, 12vh, 140px) auto }
-    h1 { display: flex; align-items: center; gap: .45em; font-size: clamp(32px, 5vw, 52px) }
-    h1::before {
-      content: "";
-      width: .4em;
-      height: .4em;
-      border-radius: 30%;
-      background: #6247d8;
-      box-shadow: .46em 0 #ff9961, 0 .46em #ff9961, .46em .46em #6247d8;
-      margin: 0 .46em .46em 0;
-      transform: rotate(-9deg);
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px }
-    a { color: inherit; text-decoration: none }
-    a:focus-visible { outline: 3px solid #5030ba; outline-offset: 6px }
-    figure {
-      margin: 0;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 1.6;
+    a:focus-visible {
+      outline: 4px solid #6448ee;
+      outline-offset: -5px;
+    }
+    aside {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      background: #202128;
+      color: white;
+      padding: 5px;
+      border-radius: 32px;
+      box-shadow: 0 6px 24px #10102030;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+    aside a {
+      padding: 12px 20px;
       border-radius: 24px;
-      background: #e2dcff;
-      font: bold clamp(38px, 6vw, 64px) Arial, sans-serif;
     }
-    figure > div { transform: rotate(-10deg) }
-    .tiles { display: grid; grid-template-columns: repeat(2, 1.28em); gap: .12em }
-    b {
+    [aria-current="true"] {
+      background: white;
+      color: #16161a;
+    }
+    main {
+      min-height: 100svh;
+      display: grid;
+      align-content: center;
+      padding: 40px 0 100px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      display: flex;
+      align-items: center;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    p {
+      line-height: 1.7;
+    }
+    .open {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .open:after {
+      content: "→";
+      font: 24px Arial;
+    }
+    /* 玻璃拟态 */
+    .glass,
+    .neon {
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass {
+      color: #202044;
+      background:
+        radial-gradient(ellipse at 10% 100%, #78dcf8, transparent 55%),
+        radial-gradient(ellipse at 86% 16%, #ffb5da, transparent 52%),
+        linear-gradient(125deg, #abbaff, #e7eaff 50%, #c0afff);
+    }
+    .glass:before,
+    .glass:after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      width: min(36vw, 470px);
+      aspect-ratio: 1;
+      background: radial-gradient(
+        circle at 32% 25%,
+        white,
+        #85e3ff 17%,
+        #8371fb 55%,
+        #e1cbff 74%,
+        white
+      );
+      box-shadow:
+        inset 0 0 30px white,
+        0 30px 75px #5443b939;
+      left: 4%;
+      top: 17%;
+    }
+    .glass:after {
+      left: auto;
+      top: auto;
+      right: 8%;
+      bottom: 7%;
+      width: min(30vw, 360px);
+      filter: hue-rotate(85deg);
+    }
+    .glass h1 {
+      text-align: center;
+      font-size: clamp(36px, 5vw, 62px);
+      margin-bottom: 36px;
+      letter-spacing: 0.05em;
+    }
+    .glass nav {
+      gap: 26px;
+      width: min(94%, 1140px);
+      margin: auto;
+    }
+    .glass nav a {
+      flex: 1;
+      flex-direction: column;
+      text-align: center;
+      padding: 44px 16px 32px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, #ffffff9c, #ffffff42);
+      border: 1px solid #ffffffc9;
+      backdrop-filter: blur(24px) saturate(135%);
+      box-shadow:
+        inset 0 2px 3px #fff9,
+        0 24px 55px #38338924;
+    }
+    .glass nav a:hover {
+      background: #ffffff98;
+    }
+    .glass h2,
+    .neon h2 {
+      font-size: clamp(23px, 2.6vw, 34px);
+    }
+    .glass p,
+    .neon p {
+      margin-top: 8px;
+    }
+    .glass .open {
+      background: #fffc;
+      border-radius: 32px;
+      margin-top: 32px;
+      padding: 10px 22px;
+      box-shadow: 0 5px 18px #4039771a;
+    }
+    .emblem {
+      display: block;
+      width: 3em;
+      height: 3em;
+      position: relative;
+      font: 700 40px Arial;
+      transform: rotate(-10deg);
+      margin-bottom: 32px;
+    }
+    .emblem i {
+      position: absolute;
       display: grid;
       place-items: center;
-      aspect-ratio: 1;
-      color: #5030ba;
-      background: white;
-      border-radius: .26em;
-      box-shadow: 0 .08em #b0a3eb;
+      font-style: normal;
     }
-    b:last-child { background: #6247d8; color: white; box-shadow: 0 .08em #402899 }
-    .draw { background: #ffdfc6 }
-    .ticket {
-      width: 2.85em;
-      padding: .23em;
-      text-align: center;
-      color: #b53610;
-      border-radius: .22em;
-      background: #fffaf0;
-      box-shadow: 0 .08em #fab48b, .2em .3em #eb6436;
+    .blocks i {
+      width: 47%;
+      height: 47%;
+      border-radius: 24%;
+      background: linear-gradient(145deg, #acaaff, #5131ee);
+      color: white;
+      box-shadow:
+        inset 2px 3px 4px #fff9,
+        0 5px #3929b3,
+        0 10px 15px #5748cb50;
     }
-    .ticket::before, .ticket::after { content: ""; display: inline-block; height: .7em; border-left: .055em dashed #ffae82; margin: 0 .3em }
-    h2 { margin: 18px 0 6px; font-size: 24px }
-    h2::after { content: "↗"; float: right }
-    p { margin: 0; color: #555365 }
-    a:hover h2 { color: #5030ba }
+    .blocks i:nth-child(even) {
+      right: 0;
+    }
+    .blocks i:nth-child(n + 3) {
+      bottom: 0;
+    }
+    .blocks i:last-child {
+      background: linear-gradient(145deg, white, #dedcff);
+      color: #6045eb;
+      box-shadow: 0 5px #aba6fa;
+    }
+    .cards i {
+      width: 73%;
+      height: 94%;
+      left: 13%;
+      border-radius: 18%;
+      background: linear-gradient(145deg, #ffb997, #ed367b);
+      color: white;
+      box-shadow:
+        inset 1px 2px 4px #fffd,
+        0 5px #bf2971,
+        0 10px 15px #8236ac45;
+      transform: rotate(-13deg);
+    }
+    .cards i + i {
+      transform: translate(24%, 4%) rotate(20deg);
+      background: linear-gradient(145deg, #fff, #ffe2f6);
+      color: #dc347d;
+      font-size: 1.7em;
+      box-shadow:
+        0 5px #faa4d1,
+        0 12px 18px #8e438735;
+    }
+    /* 霓虹未来 */
+    .neon {
+      background: radial-gradient(ellipse at 50% 105%, #281755, transparent 62%), #060918;
+      color: white;
+    }
+    .neon:before {
+      content: "";
+      position: absolute;
+      inset: 55% -60% -60%;
+      background:
+        linear-gradient(#7545da80 1px, transparent 1px),
+        linear-gradient(90deg, #7545da80 1px, transparent 1px);
+      background-size: 64px 48px;
+      transform: perspective(300px) rotateX(58deg);
+      transform-origin: top;
+      mask-image: linear-gradient(transparent, #000 40%);
+      z-index: -1;
+    }
+    .neon h1,
+    .neon nav {
+      width: min(90%, 900px);
+      margin: auto;
+    }
+    .neon h1 {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: clamp(36px, 5vw, 60px);
+      font-style: italic;
+      text-shadow:
+        3px 2px #823aff,
+        -2px -1px #0fe;
+      margin-bottom: 34px;
+    }
+    .neon h1:after {
+      content: "";
+      height: 12px;
+      flex: 1;
+      background: repeating-linear-gradient(115deg, #7446c5 0 5px, transparent 5px 10px);
+      mask-image: linear-gradient(90deg, #000, transparent);
+    }
+    .neon nav {
+      flex-direction: column;
+      gap: 22px;
+    }
+    .neon nav a {
+      --light: #45fbff;
+      gap: 6%;
+      padding: 32px 6%;
+      background: var(--light);
+      clip-path: polygon(
+        24px 0,
+        100% 0,
+        100% calc(100% - 24px),
+        calc(100% - 24px) 100%,
+        0 100%,
+        0 24px
+      );
+      position: relative;
+      isolation: isolate;
+    }
+    .neon nav a + a {
+      --light: #ff6ada;
+    }
+    .neon nav a[href="./minesweeper/"] {
+      --light: #91ffc3;
+    }
+    .neon nav a[href="./style-templates/"] {
+      --light: #ffd47a;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7%;
+    }
+    .gallery span {
+      border-radius: 50% 50% 10% 50%;
+      background: #ff9267;
+      box-shadow: inset 2px 3px 4px #fff8, 0 4px #cb6549;
+    }
+    .gallery span:nth-child(2) {
+      transform: rotate(90deg);
+      background: #ffca57;
+    }
+    .gallery span:nth-child(3) {
+      transform: rotate(-90deg);
+      background: #ac82fb;
+    }
+    .gallery span:last-child {
+      transform: rotate(180deg);
+      background: #f076ad;
+    }
+    .neon .gallery span {
+      background: #090c20;
+      box-shadow: inset 0 0 0 2px var(--light);
+    }
+    @media (min-width: 1121px) {
+      .glass h2 {
+        font-size: 26px;
+      }
+    }
+    @media (min-width: 821px) and (max-width: 1120px) {
+      .glass nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .glass nav a {
+        padding: 24px 12px;
+      }
+      .glass .emblem {
+        font-size: 26px;
+        margin-bottom: 16px;
+      }
+      .glass .open {
+        margin-top: 16px;
+      }
+    }
+    .minesweeper {
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(145deg, #65ead3, #007e92);
+      border-radius: 22%;
+    }
+    .minesweeper::before {
+      content: "✹";
+      font-size: 1.7em;
+    }
+    .neon .minesweeper {
+      background: var(--light);
+      color: #101334;
+    }
+    .neon nav a:before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      background: linear-gradient(
+        105deg,
+        color-mix(in srgb, var(--light) 14%, #070a1c),
+        #0b0c22 65%
+      );
+      clip-path: inherit;
+      z-index: -1;
+    }
+    .neon nav a:focus-visible:before {
+      inset: 4px;
+    }
+    .neon .emblem {
+      margin: 0;
+      font-size: 30px;
+      filter: drop-shadow(0 0 7px var(--light));
+    }
+    .neon .emblem i {
+      background: #090c20;
+      color: var(--light);
+      box-shadow: inset 0 0 0 2px;
+      border-radius: 12%;
+    }
+    .neon p {
+      color: #bcc4e1;
+    }
+    .neon .open {
+      margin-left: auto;
+      color: var(--light);
+      font-weight: bold;
+    }
+    .neon nav a:is(:hover, :focus-visible) .open {
+      text-shadow: 0 0 12px var(--light);
+    }
+    @media (max-width: 820px) {
+      aside {
+        position: absolute;
+        bottom: 18px;
+      }
+      body {
+        position: relative;
+      }
+      .glass nav {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .glass nav a {
+        display: grid;
+        grid-template-columns: 30% 1fr;
+        gap: 14px;
+        text-align: left;
+        padding: 26px 12px;
+        border-radius: 26px;
+      }
+      .glass .emblem {
+        grid-row: span 2;
+        margin: auto;
+        font-size: 6vw;
+      }
+      .glass .open {
+        justify-self: start;
+        margin: 0;
+        padding: 5px 14px;
+      }
+      .glass:before,
+      .glass:after {
+        width: 60vw;
+      }
+      .glass h2,
+      .neon h2 {
+        font-size: 5.3vw;
+      }
+      .glass p,
+      .neon p {
+        font-size: 3.4vw;
+      }
+      .neon nav a {
+        display: grid;
+        grid-template-columns: 26% 1fr;
+        gap: 16px;
+        padding: 26px 5%;
+      }
+      .neon .emblem {
+        grid-row: span 2;
+        font-size: 5vw;
+        margin: auto;
+      }
+      .neon .open {
+        margin: 0;
+      }
+    }
     @media (prefers-reduced-motion: no-preference) {
-      figure > div { transition: transform .2s }
-      a:is(:hover, :focus-visible) figure > div { transform: rotate(0) scale(1.06) }
+      .emblem {
+        transition: transform 0.25s;
+      }
+      :is(.glass, .neon) nav a:hover .emblem {
+        transform: translateY(-5px) rotate(0);
+      }
     }
   </style>
-</head>
-<body>
-  <main>
+  <main class="glass">
     <h1>小应用集</h1>
-    <nav aria-label="选择应用">
+    <nav aria-label="应用">
       <a href="./game2048/">
-        <figure aria-hidden="true"><div class="tiles"><b>2</b><b>4</b><b>8</b><b>16</b></div></figure>
-        <h2>1024 · 合而为一</h2>
-        <p>滑动方块，合并相同数字，挑战 1024。</p>
+        <span class="emblem blocks" aria-hidden="true"><i>2</i><i>4</i><i>8</i><i>16</i></span>
+        <div>
+          <h2>1024 · 合而为一</h2>
+          <p>滑动方块，合并相同数字。</p>
+        </div>
+        <span class="open">开始游戏</span>
       </a>
       <a href="./name_picker/">
-        <figure class="draw" aria-hidden="true"><div class="ticket">?</div></figure>
-        <h2>随机点名器</h2>
-        <p>导入名单，随机抽取下一位同学。</p>
+        <span class="emblem cards" aria-hidden="true"><i></i><i>?</i></span>
+        <div>
+          <h2>随机点名器</h2>
+          <p>导入名单，随机抽取下一位。</p>
+        </div>
+        <span class="open">去点名</span>
+      </a>
+      <a href="./minesweeper/">
+        <span class="emblem minesweeper" aria-hidden="true"></span>
+        <div>
+          <h2>扫雷</h2>
+          <p>观察数字，找出隐藏的地雷。</p>
+        </div>
+        <span class="open">开始排雷</span>
+      </a>
+      <a href="./style-templates/">
+        <span class="emblem gallery" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <div>
+          <h2>风格画廊</h2>
+          <p>浏览 84 种界面设计风格。</p>
+        </div>
+        <span class="open">浏览模板</span>
       </a>
     </nav>
   </main>
-</body>
+
+  <aside aria-label="切换首页主题">
+    <a href="#glass" aria-current="true">玻璃拟态</a>
+    <a href="#neon">霓虹未来</a>
+  </aside>
+  <script>
+    const themeKey = "web-apps.home.theme";
+    const themes = [...document.querySelectorAll("aside a")];
+    function findTheme(hash) {
+      const name = hash === "#onedark" ? "#neon" : hash;
+      return themes.find((link) => link.hash === name);
+    }
+    function showTheme() {
+      let selected = findTheme(location.hash);
+      try {
+        if (selected) {
+          localStorage.setItem(themeKey, selected.hash);
+        } else {
+          const saved = localStorage.getItem(themeKey);
+          selected = findTheme(saved);
+        }
+      } catch {
+        // 浏览器禁用本地存储时，仍可通过链接切换主题。
+      }
+      const current = selected || themes[0];
+      document.querySelector("main").className = current.hash.slice(1);
+      themes.forEach((link) => link.setAttribute("aria-current", String(link === current)));
+    }
+    window.addEventListener("hashchange", showTheme);
+    showTheme();
+  </script>
 </html>
