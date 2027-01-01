@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小应用集</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #faf9f6;
+      color: #222038;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(90%, 980px); margin: clamp(36px, 12vh, 140px) auto }
+    h1 { display: flex; align-items: center; gap: .45em; font-size: clamp(32px, 5vw, 52px) }
+    h1::before {
+      content: "";
+      width: .4em;
+      height: .4em;
+      border-radius: 30%;
+      background: #6247d8;
+      box-shadow: .46em 0 #ff9961, 0 .46em #ff9961, .46em .46em #6247d8;
+      margin: 0 .46em .46em 0;
+      transform: rotate(-9deg);
+    }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible { outline: 3px solid #5030ba; outline-offset: 6px }
+    figure {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1.6;
+      border-radius: 24px;
+      background: #e2dcff;
+      font: bold clamp(38px, 6vw, 64px) Arial, sans-serif;
+    }
+    figure > div { transform: rotate(-10deg) }
+    .tiles { display: grid; grid-template-columns: repeat(2, 1.28em); gap: .12em }
+    b {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      color: #5030ba;
+      background: white;
+      border-radius: .26em;
+      box-shadow: 0 .08em #b0a3eb;
+    }
+    b:last-child { background: #6247d8; color: white; box-shadow: 0 .08em #402899 }
+    .draw { background: #ffdfc6 }
+    .ticket {
+      width: 2.85em;
+      padding: .23em;
+      text-align: center;
+      color: #b53610;
+      border-radius: .22em;
+      background: #fffaf0;
+      box-shadow: 0 .08em #fab48b, .2em .3em #eb6436;
+    }
+    .ticket::before, .ticket::after { content: ""; display: inline-block; height: .7em; border-left: .055em dashed #ffae82; margin: 0 .3em }
+    h2 { margin: 18px 0 6px; font-size: 24px }
+    h2::after { content: "↗"; float: right }
+    p { margin: 0; color: #555365 }
+    a:hover h2 { color: #5030ba }
+    @media (prefers-reduced-motion: no-preference) {
+      figure > div { transition: transform .2s }
+      a:is(:hover, :focus-visible) figure > div { transform: rotate(0) scale(1.06) }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>小应用集</h1>
+    <nav aria-label="选择应用">
+      <a href="./game2048/">
+        <figure aria-hidden="true"><div class="tiles"><b>2</b><b>4</b><b>8</b><b>16</b></div></figure>
+        <h2>1024 · 合而为一</h2>
+        <p>滑动方块，合并相同数字，挑战 1024。</p>
+      </a>
+      <a href="./name_picker/">
+        <figure class="draw" aria-hidden="true"><div class="ticket">?</div></figure>
+        <h2>随机点名器</h2>
+        <p>导入名单，随机抽取下一位同学。</p>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

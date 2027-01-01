@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0616">
+  <meta name="description" content="1024 数字合并游戏：在 5×5 至 10×10 的盘面上合并相同数字，拼出 1024。">
+  <title>1024 · 合而为一</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E%E5%90%88%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="logic.js" defer></script>
+  <script src="sound.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <header class="masthead">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">合</span>
+        <div class="brand-text">
+          <h1 class="title">1024</h1>
+          <p class="tagline">合而为一</p>
+        </div>
+      </div>
+      <dl class="ledger">
+        <div class="ledger-row">
+          <dt>得分</dt>
+          <dd id="score">0</dd>
+        </div>
+        <div class="ledger-row">
+          <dt>最高</dt>
+          <dd id="best">0</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="table" aria-label="游戏">
+      <div class="board-shell">
+        <span class="rivet rivet--tl" aria-hidden="true"></span>
+        <span class="rivet rivet--tr" aria-hidden="true"></span>
+        <span class="rivet rivet--bl" aria-hidden="true"></span>
+        <span class="rivet rivet--br" aria-hidden="true"></span>
+        <div class="board" id="board" tabindex="0" role="group"
+             aria-label="1024 游戏盘面"
+             aria-describedby="rules"
+             aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
+          <div class="cells" id="cells"></div>
+          <div class="tiles" id="tiles"></div>
+          <div class="overlay" id="overlay" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="sizes" role="group" aria-label="盘面尺寸">
+        <span class="control-label">尺寸</span>
+        <div class="size-keys" id="sizeKeys"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn--icon" id="soundBtn" type="button"
+                aria-pressed="true" aria-label="音效">
+          <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true"
+               fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5v5a1 1 0 0 0 1 1h2.6l3.7 3.2a.8.8 0 0 0 1.3-.6V5.9a.8.8 0 0 0-1.3-.6L7.6 8.5H5a1 1 0 0 0-1 1Z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+          </svg>
+          <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true"
+               fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5v5a1 1 0 0 0 1 1h2.6l3.7 3.2a.8.8 0 0 0 1.3-.6V5.9a.8.8 0 0 0-1.3-.6L7.6 8.5H5a1 1 0 0 0-1 1Z"/>
+            <path d="M16 9.5l5 5"/>
+            <path d="M21 9.5l-5 5"/>
+          </svg>
+        </button>
+        <button class="btn btn--ghost" id="undoBtn" type="button" disabled>撤销</button>
+        <button class="btn btn--solid" id="newBtn" type="button">新局</button>
+      </div>
+    </div>
+
+    <p class="rules" id="rules">方向键或滑动移动方块，相同数字相撞即合；每步随机落下一枚 1、2、4，拼出 <strong>1024</strong> 即胜。</p>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </main>
+</body>
+</html>
