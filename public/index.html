@@ -127,19 +127,22 @@
       margin-bottom: 36px;
       letter-spacing: 0.05em;
     }
-    .glass nav {
+    nav {
       gap: 26px;
       width: min(94%, 1140px);
       margin: auto;
     }
-    .glass nav a {
+    nav a {
       flex: 1;
       flex-direction: column;
       text-align: center;
       padding: 44px 16px 32px;
+      border: 1px solid transparent;
+    }
+    .glass nav a {
       border-radius: 36px;
       background: linear-gradient(135deg, #ffffff9c, #ffffff42);
-      border: 1px solid #ffffffc9;
+      border-color: #ffffffc9;
       backdrop-filter: blur(24px) saturate(135%);
       box-shadow:
         inset 0 2px 3px #fff9,
@@ -156,11 +159,13 @@
     .neon p {
       margin-top: 8px;
     }
+    .open {
+      margin-top: 32px;
+      padding: 10px 22px;
+    }
     .glass .open {
       background: #fffc;
       border-radius: 32px;
-      margin-top: 32px;
-      padding: 10px 22px;
       box-shadow: 0 5px 18px #4039771a;
     }
     .emblem {
@@ -240,12 +245,9 @@
       mask-image: linear-gradient(transparent, #000 40%);
       z-index: -1;
     }
-    .neon h1,
-    .neon nav {
-      width: min(90%, 900px);
-      margin: auto;
-    }
     .neon h1 {
+      width: min(94%, 1140px);
+      margin: auto;
       display: flex;
       align-items: center;
       gap: 20px;
@@ -263,14 +265,8 @@
       background: repeating-linear-gradient(115deg, #7446c5 0 5px, transparent 5px 10px);
       mask-image: linear-gradient(90deg, #000, transparent);
     }
-    .neon nav {
-      flex-direction: column;
-      gap: 22px;
-    }
     .neon nav a {
       --light: #45fbff;
-      gap: 6%;
-      padding: 32px 6%;
       background: var(--light);
       clip-path: polygon(
         24px 0,
@@ -319,23 +315,23 @@
       box-shadow: inset 0 0 0 2px var(--light);
     }
     @media (min-width: 1121px) {
-      .glass h2 {
+      :is(.glass, .neon) h2 {
         font-size: 26px;
       }
     }
     @media (min-width: 821px) and (max-width: 1120px) {
-      .glass nav {
+      :is(.glass, .neon) nav {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
       }
-      .glass nav a {
+      :is(.glass, .neon) nav a {
         padding: 24px 12px;
       }
-      .glass .emblem {
+      :is(.glass, .neon) .emblem {
         font-size: 26px;
         margin-bottom: 16px;
       }
-      .glass .open {
+      :is(.glass, .neon) .open {
         margin-top: 16px;
       }
     }
@@ -357,7 +353,7 @@
     .neon nav a:before {
       content: "";
       position: absolute;
-      inset: 1px;
+      inset: 0;
       background: linear-gradient(
         105deg,
         color-mix(in srgb, var(--light) 14%, #070a1c),
@@ -370,8 +366,6 @@
       inset: 4px;
     }
     .neon .emblem {
-      margin: 0;
-      font-size: 30px;
       filter: drop-shadow(0 0 7px var(--light));
     }
     .neon .emblem i {
@@ -384,7 +378,6 @@
       color: #bcc4e1;
     }
     .neon .open {
-      margin-left: auto;
       color: var(--light);
       font-weight: bold;
     }
@@ -399,24 +392,26 @@
       body {
         position: relative;
       }
-      .glass nav {
+      :is(.glass, .neon) nav {
         flex-direction: column;
         gap: 16px;
       }
-      .glass nav a {
+      :is(.glass, .neon) nav a {
         display: grid;
         grid-template-columns: 30% 1fr;
         gap: 14px;
         text-align: left;
         padding: 26px 12px;
+      }
+      .glass nav a {
         border-radius: 26px;
       }
-      .glass .emblem {
+      :is(.glass, .neon) .emblem {
         grid-row: span 2;
         margin: auto;
         font-size: 6vw;
       }
-      .glass .open {
+      :is(.glass, .neon) .open {
         justify-self: start;
         margin: 0;
         padding: 5px 14px;
@@ -432,20 +427,6 @@
       .glass p,
       .neon p {
         font-size: 3.4vw;
-      }
-      .neon nav a {
-        display: grid;
-        grid-template-columns: 26% 1fr;
-        gap: 16px;
-        padding: 26px 5%;
-      }
-      .neon .emblem {
-        grid-row: span 2;
-        font-size: 5vw;
-        margin: auto;
-      }
-      .neon .open {
-        margin: 0;
       }
     }
     @media (prefers-reduced-motion: no-preference) {
