@@ -2,21 +2,21 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Board } from "../public/minesweeper/board.mjs";
 
-for (const [size, mines] of [
-  [8, 9],
-  [10, 17],
-  [12, 28],
+for (const [columns, rows, mines] of [
+  [10, 10, 15],
+  [13, 13, 34],
+  [18, 17, 77],
 ]) {
-  test(`${size} × ${size} 棋盘 的每个首步都安全，布雷和数字正确`, () => {
-    const count = size * size;
+  test(`${columns} × ${rows} 棋盘的每个首步都安全，布雷和数字正确`, () => {
+    const count = columns * rows;
     for (let i = 0; i < count; i++) {
-      const board = new Board(size, mines);
+      const board = new Board({ columns, rows, mines });
       const first = board.cells[i];
       assert.equal(board.cells.length, count);
       assert.equal(board.cells[0].neighbors.length, 3);
       assert.equal(board.cells[1].neighbors.length, 5);
-      assert.equal(board.cells[size + 1].neighbors.length, 8);
-      assert.ok(board.cells[0].neighbors.includes(board.cells[size + 1]));
+      assert.equal(board.cells[columns + 1].neighbors.length, 8);
+      assert.ok(board.cells[0].neighbors.includes(board.cells[columns + 1]));
       board.reveal(first);
       assert.equal(first.count, 0);
       assert.ok([first, ...first.neighbors].every((cell) => cell.open && !cell.mine));
@@ -29,9 +29,9 @@ for (const [size, mines] of [
 }
 
 test("插旗不会启动计时，旗子数量有上限，撤旗后可翻开", () => {
-  const board = new Board(8, 9);
-  board.cells.slice(0, 10).forEach((cell) => board.flag(cell));
-  assert.equal(board.flags, 9);
+  const board = new Board({ columns: 10, rows: 10, mines: 15 });
+  board.cells.slice(0, 16).forEach((cell) => board.flag(cell));
+  assert.equal(board.flags, 15);
   const first = board.cells[0];
   board.reveal(first);
   assert.equal(board.state, "ready");
@@ -42,7 +42,7 @@ test("插旗不会启动计时，旗子数量有上限，撤旗后可翻开", ()
 });
 
 test("翻开所有安全格后获胜，不能再触雷", () => {
-  const board = new Board(8, 9);
+  const board = new Board({ columns: 10, rows: 10, mines: 15 });
   board.reveal(board.cells[0]);
   for (const cell of board.cells) if (!cell.mine) board.reveal(cell);
   assert.equal(board.state, "won");
@@ -52,7 +52,7 @@ test("翻开所有安全格后获胜，不能再触雷", () => {
 });
 
 test("快速展开时插错旗触雷，结束后不能再操作", () => {
-  const board = new Board(8, 9);
+  const board = new Board({ columns: 10, rows: 10, mines: 15 });
   // 固定一个局部局面，避免测试依赖随机布雷。
   const first = board.cells[0];
   const [mine, safe] = first.neighbors;

@@ -14,12 +14,11 @@ export class Board {
   state = "ready";
   flags = 0;
 
-  constructor(size, mines) {
-    this.size = size;
+  constructor({ columns, rows, mines }) {
     this.mines = mines;
     const positions = new Map();
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < columns; x++) {
         const cell = { x, y, open: false, flagged: false, mine: false, count: 0 };
         positions.set([x, y].join(), cell);
         this.cells.push(cell);

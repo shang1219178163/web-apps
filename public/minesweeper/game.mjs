@@ -1,10 +1,11 @@
 import { Board } from "./board.mjs";
 
 const levels = [
-  ["初级", 8, 9],
-  ["中级", 10, 17],
-  ["高级", 12, 28],
+  { name: "初级", columns: 10, rows: 10, mines: 15 },
+  { name: "中级", columns: 13, rows: 13, mines: 34 },
+  { name: "高级", columns: 18, rows: 17, mines: 77 },
 ];
+const getBestKey = ({ columns, rows, mines }) => `minesweeper.best.${columns}x${rows}.${mines}`;
 const select = (selector) => document.querySelector(selector);
 const field = select("#field");
 const mode = select("#mode");
@@ -54,7 +55,7 @@ function play(cell, flag) {
     const elapsed = updateTime();
     if (board.state === "won" && (best === null || elapsed < best)) {
       best = elapsed;
-      read("minesweeper.best." + level, best);
+      read(getBestKey(levels[level]), best);
     }
   }
   render();
@@ -105,6 +106,10 @@ function render() {
   board.cells.forEach(renderTile);
   select("#remaining").textContent = board.state === "won" ? 0 : board.mines - board.flags;
   select("#best").textContent = best === null ? "--:--" : format(best);
+  renderMode();
+}
+
+function renderMode() {
   mode.disabled = board.finished;
   mode.setAttribute("aria-pressed", String(marking));
   const hints = {
@@ -125,20 +130,25 @@ function start(index) {
   clearInterval(timer);
   level = index;
   marking = false;
-  const [, size, mines] = levels[index];
-  board = new Board(size, mines);
-  const saved = read("minesweeper.best." + level);
+  const { columns, rows } = levels[index];
+  board = new Board(levels[index]);
+  const saved = read(getBestKey(levels[level]));
   best = saved === null ? null : Number(saved);
   select("time").textContent = "00:00";
   select("nav").childNodes.forEach((button, i) =>
     button.setAttribute("aria-pressed", String(i === index)),
   );
-  field.style.setProperty("--columns", size);
+  field.style.setProperty("--columns", columns);
+  field.style.setProperty("--rows", rows);
   field.replaceChildren(...board.cells.map(createTile));
   render();
 }
 
-levels.forEach(([name], index) => {
+// 为最大棋盘预留空间，切换难度时保持操作面板位置不变。
+const panel = select("section");
+panel.style.setProperty("--max-columns", Math.max(...levels.map(({ columns }) => columns)));
+panel.style.setProperty("--max-rows", Math.max(...levels.map(({ rows }) => rows)));
+levels.forEach(({ name }, index) => {
   const button = document.createElement("button");
   button.textContent = name;
   button.onclick = () => start(index);
@@ -146,7 +156,7 @@ levels.forEach(([name], index) => {
 });
 mode.onclick = () => {
   marking = !marking;
-  render();
+  renderMode();
 };
 select("#restart").onclick = () => start(level);
 theme.onclick = () => {
