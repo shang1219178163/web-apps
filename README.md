@@ -5,7 +5,7 @@
 | 应用 | 访问路径 |
 | --- | --- |
 | 首页 | `/web-apps/` |
-| 1024 · 合而为一 | `/web-apps/game2048/` |
+| 1024 · 合而为一 | `/web-apps/game1024/` |
 | 随机点名器 | `/web-apps/name_picker/` |
 | 扫雷 | `/web-apps/minesweeper/` |
 | 风格画廊 | `/web-apps/style-templates/` |
